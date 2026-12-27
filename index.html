@@ -1,0 +1,182 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202123">
+  <title>Vyra — AI Chat</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="side-top">
+
+        <!-- Vyra Logo: Click to Refresh -->
+       <div class="brand">
+  <button id="brandRefresh" title="Refresh Vyra AI"
+          aria-label="Refresh Vyra AI"
+          style="width:36px;height:36px;padding:4px;
+          border:0;background:transparent;color:#a995ff;
+          cursor:pointer;display:inline-flex;align-items:center;
+          justify-content:center;border-radius:8px;">
+
+    <svg id="vyraLogo" viewBox="0 0 48 48"
+         xmlns="http://www.w3.org/2000/svg"
+         style="width:100%;height:100%;display:block;">
+
+      <path d="M12 12L23 36L36 12"
+            stroke="#a995ff" stroke-width="4"
+            stroke-linecap="round" stroke-linejoin="round"
+            fill="none"/>
+
+      <path d="M7 24C13 5 36 4 42 20C47 34 29 45 15 37"
+            stroke="#a995ff" stroke-width="2.5"
+            stroke-linecap="round" fill="none"/>
+
+      <path d="M37 7L39 12L44 14L39 16L37 21L35 16L30 14L35 12Z"
+            fill="#a995ff"/>
+    </svg>
+  </button>
+
+  <span>Vyra AI</span>
+</div>
+
+        <button class="icon-button mobile-close" id="closeSidebar"
+                aria-label="Close sidebar">×</button>
+
+        <button class="new-chat" id="newChat">
+          <span>＋</span> New chat
+        </button>
+
+      </div>
+
+      <!-- SEARCH -->
+      <div class="chat-search">
+        <span>⌕</span>
+        <input type="search" id="chatSearch"
+               placeholder="Search your chats..."
+               aria-label="Search chat history">
+      </div>
+
+      <!-- CHAT HISTORY -->
+      <div class="history-heading">YOUR CHATS</div>
+
+      <nav id="historyList" class="history-list"
+           aria-label="Conversation history"></nav>
+
+      <!-- SIDEBAR BOTTOM -->
+      <div class="sidebar-bottom">
+
+        <button class="sidebar-action" id="themeToggle">
+          <span>◐</span>
+          <span>Switch theme</span>
+        </button>
+
+        <div class="profile">
+          <div class="avatar">Y</div>
+          <div>
+            <strong>You</strong>
+            <small>Personal workspace</small>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- MAIN PANEL -->
+    <main class="main-panel">
+
+      <header class="topbar">
+
+        <button class="icon-button menu-button" id="openSidebar"
+                aria-label="Toggle sidebar" title="Toggle sidebar">
+          ☰
+        </button>
+
+        <div class="mobile-brand">Vyra AI</div>
+
+        <div class="model-label">
+          <span class="status-dot"></span>
+          AI Assistant
+        </div>
+
+      </header>
+
+      <!-- CHAT AREA -->
+      <section class="chat-area" id="chatArea">
+
+        <div class="welcome" id="welcome">
+
+          <h1>How can I help you today?</h1>
+
+          <p>Ask a question, explore an idea, or get something done.</p>
+
+          <div class="suggestions">
+
+            <button class="suggestion"
+              data-prompt="Explain how large language models work in simple terms.">
+              <b>Learn something</b>
+              <span>Explain a complex topic simply</span>
+            </button>
+
+            <button class="suggestion"
+              data-prompt="Give me a practical project idea I can build with Python.">
+              <b>Build a project</b>
+              <span>Turn an idea into a plan</span>
+            </button>
+
+            <button class="suggestion"
+              data-prompt="Help me write a clear and professional email.">
+              <b>Write something</b>
+              <span>Draft, improve, or brainstorm</span>
+            </button>
+
+            <button class="suggestion"
+              data-prompt="Create a 7-day beginner study plan for learning AI.">
+              <b>Make a plan</b>
+              <span>Break a goal into steps</span>
+            </button>
+
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+      </section>
+
+      <!-- MESSAGE INPUT -->
+      <footer class="composer-wrap">
+
+        <form class="composer" id="chatForm">
+
+          <textarea id="messageInput" rows="1"
+            placeholder="Message Vyra..."
+            aria-label="Message Vyra"></textarea>
+
+          <button class="send-button" id="sendButton"
+                  type="submit" aria-label="Send message">
+            ↑
+          </button>
+
+        </form>
+
+        <p class="disclaimer">
+          Vyra can make mistakes. Check important information.
+        </p>
+
+      </footer>
+
+    </main>
+  </div>
+
+  <div class="mobile-scrim" id="scrim"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
